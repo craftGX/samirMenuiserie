@@ -1,0 +1,404 @@
+:root {
+  /* Palette claire */
+  --blue-sky: #87ceeb; /* Bleu Ciel (fond accent léger) */
+  --blue-royal: #4169e1; /* Bleu Royal (boutons / liens) */
+  --blue-steel: #4682b4; /* Bleu Acier (titres / bordures) */
+  --blue-night: #191970; /* Bleu Nuit (footer / zones fortes) */
+  --blue-dodger: #1e90ff; /* Bleu Dodger (hover / call-to-action) */
+
+  /* Neutres pour lisibilité */
+  --bg: #e8edf2; /* Fond principal très clair, légèrement bleuté */
+  --bg-soft: #e7f1fb; /* Panneaux et sections alternées */
+  --text: #111827; /* Texte principal très foncé */
+  --text-soft: #4b5563; /* Texte secondaire */
+  --card-bg: #ffffff;
+  --shadow-soft: 0 18px 35px rgba(15, 23, 42, 0.08);
+}
+
+body.dark-mode {
+  /* Palette sombre, en évitant le noir pur pour le confort visuel */
+  --blue-sky: #0b3d91; /* Bleu Foncé (accents doux) */
+  --blue-royal: #008b8b; /* Cyan Foncé (boutons / liens) */
+  --blue-steel: #005f73; /* Turquoise sombre (titres / bordures) */
+  --blue-night: #000080; /* Bleu Sombre (footer / barres) */
+  --blue-dodger: #1e90ff; /* Bleu Dodger (hover lumineux) */
+
+  --bg: #020617; /* Fond principal gris très sombre bleuté */
+  --bg-soft: #020b1b; /* Blocs légèrement plus clairs */
+  --text: #e5e7eb; /* Texte principal clair */
+  --text-soft: #9ca3af; /* Texte secondaire */
+  --card-bg: #020b1b;
+  --shadow-soft: 0 18px 35px rgba(0, 0, 0, 0.6);
+}
+
+/* GLOBAL */
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+/* HEADER */
+
+.header {
+  position: sticky;
+  top: 0.75rem;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.6rem 1.5rem;
+  margin: 0 5vw 0.75rem;
+  background: rgba(244, 247, 251, 0.95);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--blue-steel); /* Trait bleu */
+  border-radius: 999px; /* Barre bien arrondie */
+  box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12);
+}
+
+body.dark-mode .header {
+  background: rgba(2, 10, 27, 0.95);
+  border-color: var(--blue-steel);
+}
+
+.logo {
+  font-weight: 700;
+  font-size: 1.1rem;
+  letter-spacing: 0.04em;
+  color: var(--blue-steel);
+}
+
+.logo span {
+  color: var(--blue-royal);
+}
+
+.nav {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+  position: relative;
+  transition: color 0.2s ease, text-shadow 0.25s ease, transform 0.15s ease;
+}
+
+/* Barre fluo sous le lien */
+.nav a::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -0.2rem;
+  width: 0;
+  height: 2px;
+  border-radius: 999px;
+  background: var(--blue-dodger);
+  box-shadow: 0 0 6px rgba(30, 144, 255, 0.9), 0 0 12px rgba(65, 105, 225, 0.9);
+  transform: translateX(-50%);
+  transition: width 0.2s ease;
+}
+
+/* Effet fluo complet au hover */
+.nav a:hover {
+  color: var(--blue-dodger);
+  text-shadow: 0 0 4px rgba(135, 206, 235, 0.9), 0 0 8px rgba(65, 105, 225, 0.9),
+    0 0 14px rgba(30, 144, 255, 1);
+  transform: translateY(-1px);
+}
+
+.nav a:hover::after {
+  width: 80%;
+}
+
+#theme-toggle {
+  border: 1px solid rgba(148, 163, 184, 0.5);
+  background: var(--card-bg);
+  color: var(--text);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+/* HERO */
+
+.hero {
+  margin: 1.5rem 5vw 0; /* Même marge latérale que .section, collé sous le header */
+  padding: 3.5rem 5vw;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-height: 45vh;
+  border: 1px solid var(--blue-steel); /* Cadre bleu comme les sections */
+  border-radius: 1rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+}
+
+.hero-text h1 {
+  font-size: clamp(2.2rem, 3vw + 1rem, 3.1rem);
+  margin-bottom: 1rem;
+  color: var(--blue-steel);
+  position: relative;
+  display: inline-block;
+  background: linear-gradient(90deg, #5b2a91, #32e5f9); /* Dégradé de couleur */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-text h1:hover {
+  background: linear-gradient(90deg, #32e5f9, #5b2a91);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.hero-text p {
+  max-width: 32rem;
+  margin-bottom: 1.6rem;
+  color: var(--text-soft);
+}
+
+/* Bouton principal */
+
+.btn-primary {
+  display: inline-block;
+  background: var(--blue-royal);
+  color: #fff;
+  padding: 0.85rem 1.8rem;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.95rem;
+  box-shadow: 0 10px 25px rgba(65, 105, 225, 0.35);
+  transition: background 0.2s ease, transform 0.1s ease, box-shadow 0.2s ease;
+}
+
+.btn-primary:hover {
+  background: var(--blue-dodger);
+  transform: translateY(-1px);
+  box-shadow: 0 14px 30px rgba(30, 144, 255, 0.4);
+}
+
+/* SECTIONS GÉNÉRALES */
+
+.section {
+  padding: 3rem 5vw;
+  border: 1px solid var(--blue-steel); /* Trait bleu */
+  border-radius: 1rem; /* Coins arrondis */
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+  margin: 1.5rem 5vw;
+}
+
+.section-light {
+  background: var(--bg-soft);
+}
+
+.section h2 {
+  font-size: 1.85rem;
+  margin-bottom: 1.8rem;
+  color: var(--blue-steel);
+}
+
+.section p {
+  color: var(--text-soft);
+}
+
+/* CARDS SERVICES */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.card {
+  background: var(--card-bg);
+  border-radius: 0.75rem;
+  padding: 1.6rem;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.12);
+  border: 1px solid rgba(148, 163, 184, 0.3);
+}
+
+.card h3 {
+  margin-top: 0;
+  margin-bottom: 0.7rem;
+  color: var(--blue-steel);
+}
+
+.card p {
+  margin: 0;
+  color: var(--text-soft);
+}
+
+/* GALERIE */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  border: 1px solid var(--blue-steel);
+  border-radius: 1rem;
+  padding: 1.2rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+}
+
+/* Conteneur pour ratio identique */
+.gallery-item {
+  position: relative;
+  width: 100%;
+  padding-top: 75%; /* Ratio 4:3 */
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: 0 12px 24px rgba(15, 23, 42, 0.18);
+}
+
+/* L’image remplit sa vignette */
+.gallery-item img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CONTACT */
+
+.contact-wrapper {
+  border: 1px solid var(--blue-steel);
+  border-radius: 1rem;
+  padding: 2rem 1.5rem;
+  background: var(--card-bg);
+  box-shadow: var(--shadow-soft);
+}
+
+.socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.social {
+  text-decoration: none;
+  padding: 0.7rem 1.3rem;
+  border-radius: 999px;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.social.fb {
+  background: #1877f2;
+}
+
+.social.wa {
+  background: #25d366;
+}
+
+/* FOOTER */
+
+.footer {
+  text-align: center;
+  padding: 1.5rem 5vw;
+  font-size: 0.85rem;
+  background: var(--blue-night);
+  color: #e5e7eb;
+}
+
+/* Révélations au scroll */
+
+.reveal {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+}
+
+.reveal.from-left {
+  transform: translateX(-40px);
+}
+
+.reveal.from-right {
+  transform: translateX(40px);
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateX(0) translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 900px) {
+  .hero {
+    margin: 1.2rem 3vw 0;
+    padding: 2.8rem 4vw;
+  }
+
+  .hero-image {
+    order: -1;
+  }
+
+  .section {
+    margin: 1.2rem 3vw;
+    padding: 2.5rem 4vw;
+  }
+}
+
+@media (max-width: 700px) {
+  .header {
+    position: sticky;
+    top: 0.5rem;
+    flex-wrap: nowrap; /* On évite le wrap chaotique */
+    flex-direction: column; /* Logo puis nav puis bouton */
+    align-items: stretch;
+    gap: 0.5rem;
+    padding: 0.6rem 1rem;
+    margin: 0 3vw 0.5rem;
+    border-radius: 1rem; /* Moins "pilule", plus carré sur mobile */
+  }
+
+  .logo {
+    text-align: center;
+    margin-bottom: 0.2rem;
+  }
+
+  .nav {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .nav a {
+    font-size: 0.9rem;
+    padding: 0.2rem 0.3rem;
+  }
+
+  #theme-toggle {
+    align-self: center;
+    margin-top: 0.2rem;
+  }
+
+  .hero {
+    margin: 1.2rem 3vw 0;
+    padding: 2.8rem 4vw;
+  }
+}
